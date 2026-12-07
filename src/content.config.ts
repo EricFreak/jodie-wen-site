@@ -52,6 +52,15 @@ const activities = defineCollection({
     date: z.coerce.date(),
     url: z.union([z.string().url(), z.string().startsWith('/')]).optional(),
     cover: z.string().optional(),
+    photos: z.array(z.object({
+      src: z.string(),
+      altEn: z.string(),
+      altZh: z.string(),
+      altAr: z.string(),
+      captionEn: z.string().optional(),
+      captionZh: z.string().optional(),
+      captionAr: z.string().optional(),
+    })).optional(),
     detail: z.boolean().optional(),
   }),
 });

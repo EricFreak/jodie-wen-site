@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+
+type ActivityPhoto = NonNullable<CollectionEntry<'activities'>['data']['photos']>[number];
+
+interface Props {
+  photos: ActivityPhoto[];
+  locale: Locale;
+}
+const { photos, locale } = Astro.props;
+const heading = locale === 'zh' ? '现场图集' : locale === 'ar' ? 'صور من الفعالية' : 'Event gallery';
+const credit = locale === 'zh' ? '图片来源：FT中文网' : locale === 'ar' ? 'الصورة: FTChinese' : 'Image: FTChinese';
+const alt = (p: ActivityPhoto) =>
+  locale === 'zh' ? p.altZh : locale === 'ar' ? p.altAr : p.altEn;
+const caption = (p: ActivityPhoto) =>
+  locale === 'zh' ? p.captionZh : locale === 'ar' ? p.captionAr : p.captionEn;
+---
+<section class="mt-14 border-t border-neutral-200 pt-8">
+  <h2 class="font-serif text-2xl font-semibold md:text-3xl">{heading}</h2>
+  <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+    {photos.map((p, i) => (
+      <figure class={i === 0 ? 'sm:col-span-2' : ''}>
+        <img
+          src={p.src}
+          alt={alt(p)}
+          loading="lazy"
+          decoding="async"
+          class="aspect-[3/2] w-full rounded-lg object-cover"
+        />
+        {caption(p) && (
+          <figcaption class="mt-2 text-xs text-neutral-500"><bdi>{caption(p)}</bdi></figcaption>
+        )}
+      </figure>
+    ))}
+  </div>
+  <p class="mt-4 text-xs text-neutral-500">{credit}</p>
+</section>

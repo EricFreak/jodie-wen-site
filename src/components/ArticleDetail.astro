@@ -2,6 +2,7 @@
 import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ArticlePage from './ArticlePage.astro';
+import EventGallery from './EventGallery.astro';
 import { ui, type Locale } from '../i18n/ui';
 import { formatDate, localizePath } from '../i18n/utils';
 import type { ArticleEntry, ArticleSection } from '../lib/articles';
@@ -19,8 +20,10 @@ const title = body.data.title;
 const dateLabel = formatDate(entry.data.date, locale);
 const cover = entry.data.cover;
 const isOriginal = section === 'publications' && Boolean((entry as CollectionEntry<'publications'>).data.original);
+const activityPhotos = section === 'activities' ? (entry as CollectionEntry<'activities'>).data.photos : undefined;
 const rawUrl = entry.data.url;
 const sourceUrl = !isOriginal && rawUrl && !rawUrl.startsWith('/') ? rawUrl : undefined;
+const isEventRecord = section === 'activities' && !sourceUrl;
 
 const siteName = locale === 'zh' ? '文晶' : locale === 'ar' ? 'جودي ون' : 'Jodie Wen';
 const sectionPath =
@@ -52,12 +55,13 @@ if (section === 'activities') {
     coverCredit={body.data.coverCredit}
     sourceUrl={sourceUrl}
     sourceName={body.data.sourceName}
-    sourceNote={isOriginal ? (locale === 'zh' ? `文晶撰文 · ${dateLabel}` : locale === 'ar' ? `بقلم جودي ون · ${dateLabel}` : `Written by Jodie Wen · ${dateLabel}`) : undefined}
+    sourceNote={isOriginal ? (locale === 'zh' ? `文晶撰文 · ${dateLabel}` : locale === 'ar' ? `بقلم جودي ون · ${dateLabel}` : `Written by Jodie Wen · ${dateLabel}`) : isEventRecord ? (locale === 'zh' ? `活动现场记录 · ${body.data.sourceName} · ${dateLabel}` : locale === 'ar' ? `سجل الفعالية · ${body.data.sourceName} · ${dateLabel}` : `Event record · ${body.data.sourceName} · ${dateLabel}`) : undefined}
     dateLabel={dateLabel}
     sourceLang={body.data.sourceLang}
     backHref={localizePath(sectionPath, locale)}
     backLabel={backLabel}
   >
     <Content />
+    {activityPhotos && <EventGallery photos={activityPhotos} locale={locale} />}
   </ArticlePage>
 </BaseLayout>
