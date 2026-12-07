@@ -3,7 +3,7 @@ sourceCollection: "activities"
 sourceId: "2026-ft-chinese-annual-forum"
 locale: "zh"
 sourceLang: "zh"
-title: "受邀出席第十九届英国《金融时报》2026年度中国高峰论坛，对话“2027年全球展望”"
+title: "在 FT 年度论坛谈“2027 年全球展望”"
 sourceName: "FT中文网"
 coverCredit: "图片来源：FT中文网"
 ---
