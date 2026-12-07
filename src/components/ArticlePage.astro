@@ -5,6 +5,7 @@ import { fillTemplate } from '../i18n/utils';
 interface Props {
   locale: Locale;
   title: string;
+  titleLines?: string[];
   kicker: string;
   cover?: string;
   coverCredit?: string;
@@ -19,6 +20,7 @@ interface Props {
 const {
   locale,
   title,
+  titleLines,
   kicker,
   cover,
   coverCredit,
@@ -43,6 +45,10 @@ const translationNote = isTranslated
   ? fillTemplate(t['article.translationNote'], { lang: langNames[sourceLang] })
   : null;
 const backArrow = locale === 'ar' ? '→' : '←';
+const titleClass =
+  locale === 'zh'
+    ? 'mt-4 font-serif text-[1.25rem] leading-[1.5] font-semibold tracking-[0.01em] text-neutral-900 sm:text-3xl md:text-4xl'
+    : 'mt-4 font-serif text-4xl leading-tight font-semibold text-balance text-neutral-900 md:text-5xl';
 const readArrow = locale === 'ar' ? '←' : '→';
 ---
 <article class="mx-auto w-full max-w-4xl px-6 py-16 md:py-24">
@@ -51,7 +57,9 @@ const readArrow = locale === 'ar' ? '←' : '→';
   </a>
 
   <p class="mt-10 text-sm text-neutral-500">{kicker}</p>
-  <h1 class="mt-4 font-serif text-4xl leading-tight font-semibold text-balance text-neutral-900 md:text-5xl">{title}</h1>
+  <h1 class={titleClass}>
+    {titleLines?.length ? titleLines.map((line) => <span class="block">{line}</span>) : title}
+  </h1>
 
   {cover && (
     <figure class="mt-10">

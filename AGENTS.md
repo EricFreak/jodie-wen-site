@@ -45,7 +45,7 @@
 
 `/`（首页 Hero + 专著 + 最新发表 + 视频卡片（featured 优先、日期倒序前 3）+ 活动轮播（`ActivityCarousel`，仅展示有 `cover` 的活动，日期倒序最多 5 张；纯 CSS 左右箭头 + 圆点指示器轮播，隐藏 input 用 fixed 定位防页面跳动；View all 无条件显示；无 `url` 的活动纯展示不可点击）+ More about Jodie 照片墙）、`/about`（履历）、`/book`（专著《美国的中东政策研究（2009-2017）》）、`/publications`（文章列表，按年份分组，静态展示不做交互过滤）、`/media`（`MediaBrowser` 组件：纯 CSS 媒体筛选标签 + 视频横向卡片（左封面右简介）+ 采访/引用紧凑单行，视频默认 4 条、采访默认 10 条，超出纯 CSS 展开）、`/activities`（论坛/二轨对话；用户提供完整活动稿件时，可新增对应的三语站内详情页，如 `/activities/2026-trends-conference-abu-dhabi/`）、`/social`（社媒平台卡片 + 文晶Talk 精选，平台数据在 `src/data/socials.ts`，无 `url` 且无 `qr` 的平台隐藏）、`/contact`（邮箱 jodiewen.ox@gmail.com + 页底联系带）。
 
-详情页：带 `detail: true` 且 `articleBodies` 中存在对应语言正文的条目，会生成 `/publications/<id>/`、`/media/<id>/`、`/activities/<id>/` 三语页面；版式由 `ArticlePage`/`ArticleDetail` 复用 TRENDS 活动稿的样式（返回链接、kicker、标题、16:9 封面、Markdown 正文、来源署名 + 原文链接）。`PublicationList`、`ActivityList`、`ActivityCarousel`、`MediaRow` 对 `detail` 条目自动改用站内链接。**当前所有 55 篇文字内容均已转换**：33 篇全文，21 篇摘要页，1 篇活动现场图集（正文以「摘要 / Summary / ملخص」开头，明确说明不转载全文）。视频条目仍为外链视频卡，不生成详情页。
+详情页：带 `detail: true` 且 `articleBodies` 中存在对应语言正文的条目，会生成 `/publications/<id>/`、`/media/<id>/`、`/activities/<id>/` 三语页面；版式由 `ArticlePage`/`ArticleDetail` 复用 TRENDS 活动稿的样式（返回链接、kicker、标题、16:9 封面、Markdown 正文、来源署名 + 原文链接）；中文长标题可用 `titleLines` 按语义分行，并使用更小的中文专用字号/行高，不套用英文的 display 字号；活动图集由 `EventGallery` 渲染。`PublicationList`、`ActivityList`、`ActivityCarousel`、`MediaRow` 对 `detail` 条目自动改用站内链接。**当前所有 55 篇文字内容均已转换**：33 篇全文，21 篇摘要页，1 篇活动现场图集（正文以「摘要 / Summary / ملخص」开头，明确说明不转载全文）。视频条目仍为外链视频卡，不生成详情页。
 
 ### 内容模型（Astro Content Collections，zod 校验）
 
@@ -55,13 +55,13 @@
 - `media`：`titleEn`/`titleZh`/`titleAr`(可选)/`type`(video/interview/mention)/`outlet`/`date`/`url`/`embedUrl`(可选)/`platform`(youtube/bilibili/cgtv/other)/`featured`(可选，首页视频卡片优先)/`cover`(可选，本地封面路径，缺省用平台色渐变占位；CGTN 封面可用 `api.cgtn.com` 回放 API + ffmpeg 截帧生成)/`summaryEn`/`summaryZh`(可选，Media 页横向卡片简介)/`detail`(可选)
 - `activities`：`titleEn`/`titleZh`/`titleAr`(可选)/`event`/`location`/`eventZh`/`locationZh`/`eventAr`/`locationAr`(可选)/`date`/`url`(可选，支持外部来源 URL 或以 `/` 开头的站内详情路径)/`cover`(可选，本地封面路径，首页轮播只展示有 `cover` 的活动)/`photos`(可选，活动图集数组：src + 三语 alt/caption)/`detail`(可选)
 - `gallery`：`image`/`captionEn`/`captionZh`/`captionAr`/`date`(可选)——首页「More about Jodie」照片墙
-- `articleBodies`：`sourceCollection`(publications/media/activities)/`sourceId`/`locale`(en/zh/ar)/`sourceLang`/`title`/`sourceName`/`coverCredit`(可选)——站内全文的三语 Markdown 正文，按 `sourceId + locale` 与原条目关联；`title` 是该语言的标题，`sourceName` 用于文末“原载于”署名。
+- `articleBodies`：`sourceCollection`(publications/media/activities)/`sourceId`/`locale`(en/zh/ar)/`sourceLang`/`title`/`titleLines`(可选，中文标题按语义分行)/`sourceName`/`coverCredit`(可选)——站内全文的三语 Markdown 正文，按 `sourceId + locale` 与原条目关联；`title` 是该语言的标题，`sourceName` 用于文末“原载于”署名。
 
 长文内容（bio 全文、书籍简介、文晶Talk 介绍）**不进集合**，直接写在对应页面的 Astro 模板里（英文页写英文，`/zh/` 页写中文）。第三方文章的站内全文则进 `articleBodies`，每篇每种语言一个 Markdown 文件。
 
 ### 组件
 
-`src/components/` 下小型单职责组件（`BaseLayout`、`Nav`、`Footer`、`Hero`、`SectionHeader`、`TimelineItem`、`PublicationList`、`MediaCard`、`MediaBrowser`、`MediaRow`、`VideoCard`、`Gallery`、`SocialIcon`、`ActivityList`、`ActivityCarousel`、`ContactBand`、`ContactBlock`、`ArticlePage`、`ArticleDetail`）。**页面只组装组件与数据，不写业务逻辑。** `ContactBand`（页底联系带：标题 + 副标题 + 纯文本邮箱展示 + 社媒圆点 + 单位行）由 `BaseLayout` 在 `</main>` 后统一挂载，全站所有页面显示。（2026-09-28 曾按用户要求内嵌 FormSubmit 表单，因转发到国内邮箱延迟/收不到，2026-09-29 用户决定移除表单，恢复纯邮箱展示。）
+`src/components/` 下小型单职责组件（`BaseLayout`、`Nav`、`Footer`、`Hero`、`SectionHeader`、`TimelineItem`、`PublicationList`、`MediaCard`、`MediaBrowser`、`MediaRow`、`VideoCard`、`Gallery`、`SocialIcon`、`ActivityList`、`ActivityCarousel`、`ContactBand`、`ContactBlock`、`ArticlePage`、`ArticleDetail`、`EventGallery`）。**页面只组装组件与数据，不写业务逻辑。** `ContactBand`（页底联系带：标题 + 副标题 + 纯文本邮箱展示 + 社媒圆点 + 单位行）由 `BaseLayout` 在 `</main>` 后统一挂载，全站所有页面显示。（2026-09-28 曾按用户要求内嵌 FormSubmit 表单，因转发到国内邮箱延迟/收不到，2026-09-29 用户决定移除表单，恢复纯邮箱展示。）
 
 ## 5. 构建与验证命令（实现后生效）
 

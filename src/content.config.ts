@@ -85,6 +85,7 @@ const articleBodies = defineCollection({
     locale: z.enum(['en', 'zh', 'ar']),
     sourceLang: z.enum(['en', 'zh', 'ar']),
     title: z.string(),
+    titleLines: z.array(z.string()).optional(),
     sourceName: z.string(),
     coverCredit: z.string().optional(),
   }),
