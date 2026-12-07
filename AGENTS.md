@@ -13,7 +13,7 @@
 
 ## 2. 当前状态（重要）
 
-**实现已完成，构建通过。** 目录结构已按 §4 落地：8 个基础页面 × 中英阿三语（24 路由）+ 54 篇文字内容详情页 × 3 语（162 路由）+ 3 个 TRENDS 活动详情页 = **189 路由**；`src/content` 共 5 个集合（publications 17、media 33、activities 11、gallery 0、articleBodies 162）。2026-07-21 新增阿拉伯语（`/ar/`，RTL）；2026-10-30 完成全量「第三方文字内容站内化」，2026-10-31 新增 FT 一篇、2026-11-09 新增海湾文章一篇、2026-11-23 新增 CNBC、SCMP 两篇至 54 篇：全部加 `detail: true`，列表自动改内链；其中 33 篇放全文；21 篇为站内摘要（18 篇付费墙/反爬来源：SCMP 14、Berlingske 2、FT 中文 1、联合早报 1；另有 CGTN Radio 与 CISS 纯 PDF 页 2 篇无可抓全文），摘要页统一保留原文链接；文末统一保留来源署名，有外链时保留原文链接。**以后用户新提供的文字类链接，一律按 §9 的全局约束直接站内化，不再外链原媒体。**
+**实现已完成，构建通过。** 目录结构已按 §4 落地：8 个基础页面 × 中英阿三语（24 路由）+ 55 篇文字内容详情页 × 3 语（165 路由）+ 3 个 TRENDS 活动详情页 = **192 路由**；`src/content` 共 5 个集合（publications 17、media 33、activities 12、gallery 0、articleBodies 165）。2026-07-21 新增阿拉伯语（`/ar/`，RTL）；2026-10-30 完成全量「第三方文字内容站内化」，2026-10-31 新增 FT 一篇、2026-11-09 新增海湾文章一篇、2026-11-23 新增 CNBC、SCMP 两篇至 54 篇，2026-12-07 新增 FT 论坛活动图集至 55 篇：全部加 `detail: true`，列表自动改内链；其中 33 篇放全文；21 篇为站内摘要；1 篇为活动现场图集记录（18 篇付费墙/反爬来源：SCMP 14、Berlingske 2、FT 中文 1、联合早报 1；另有 CGTN Radio 与 CISS 纯 PDF 页 2 篇无可抓全文），摘要页统一保留原文链接；文末统一保留来源署名，有外链时保留原文链接。**以后用户新提供的文字类链接，一律按 §9 的全局约束直接站内化，不再外链原媒体。**
 
 - `docs/superpowers/specs/2026-07-20-jodie-wen-personal-site-design.md` —— 已获用户批准的完整设计规格（目标、技术栈、架构、视觉、验证方案）；规格与本文如有出入，以规格文档为准。
 - `docs/superpowers/specs/2026-08-05-media-social-redesign-design.md` —— 2026-08-06 已实施的增量改版：首页视频卡片（latest + `featured` 优先）、「More about Jodie」照片墙（`gallery` 集合）、`/talk` → `/social` 社媒页、页脚社媒图标、Media 页三段式。
@@ -45,7 +45,7 @@
 
 `/`（首页 Hero + 专著 + 最新发表 + 视频卡片（featured 优先、日期倒序前 3）+ 活动轮播（`ActivityCarousel`，仅展示有 `cover` 的活动，日期倒序最多 5 张；纯 CSS 左右箭头 + 圆点指示器轮播，隐藏 input 用 fixed 定位防页面跳动；View all 无条件显示；无 `url` 的活动纯展示不可点击）+ More about Jodie 照片墙）、`/about`（履历）、`/book`（专著《美国的中东政策研究（2009-2017）》）、`/publications`（文章列表，按年份分组，静态展示不做交互过滤）、`/media`（`MediaBrowser` 组件：纯 CSS 媒体筛选标签 + 视频横向卡片（左封面右简介）+ 采访/引用紧凑单行，视频默认 4 条、采访默认 10 条，超出纯 CSS 展开）、`/activities`（论坛/二轨对话；用户提供完整活动稿件时，可新增对应的三语站内详情页，如 `/activities/2026-trends-conference-abu-dhabi/`）、`/social`（社媒平台卡片 + 文晶Talk 精选，平台数据在 `src/data/socials.ts`，无 `url` 且无 `qr` 的平台隐藏）、`/contact`（邮箱 jodiewen.ox@gmail.com + 页底联系带）。
 
-详情页：带 `detail: true` 且 `articleBodies` 中存在对应语言正文的条目，会生成 `/publications/<id>/`、`/media/<id>/`、`/activities/<id>/` 三语页面；版式由 `ArticlePage`/`ArticleDetail` 复用 TRENDS 活动稿的样式（返回链接、kicker、标题、16:9 封面、Markdown 正文、来源署名 + 原文链接）。`PublicationList`、`ActivityList`、`ActivityCarousel`、`MediaRow` 对 `detail` 条目自动改用站内链接。**当前所有 54 篇文字内容均已转换**：33 篇全文，21 篇为摘要页（正文以「摘要 / Summary / ملخص」开头，明确说明不转载全文）。视频条目仍为外链视频卡，不生成详情页。
+详情页：带 `detail: true` 且 `articleBodies` 中存在对应语言正文的条目，会生成 `/publications/<id>/`、`/media/<id>/`、`/activities/<id>/` 三语页面；版式由 `ArticlePage`/`ArticleDetail` 复用 TRENDS 活动稿的样式（返回链接、kicker、标题、16:9 封面、Markdown 正文、来源署名 + 原文链接）。`PublicationList`、`ActivityList`、`ActivityCarousel`、`MediaRow` 对 `detail` 条目自动改用站内链接。**当前所有 55 篇文字内容均已转换**：33 篇全文，21 篇摘要页，1 篇活动现场图集（正文以「摘要 / Summary / ملخص」开头，明确说明不转载全文）。视频条目仍为外链视频卡，不生成详情页。
 
 ### 内容模型（Astro Content Collections，zod 校验）
 
@@ -53,7 +53,7 @@
 
 - `publications`：`titleEn`/`titleZh`/`titleAr`(可选)/`outlet`/`date`/`url`(可选)/`original`(可选，原创稿无外链时用作者署名)/`lang`/`cover`(可选)/`detail`(可选，站内全文)
 - `media`：`titleEn`/`titleZh`/`titleAr`(可选)/`type`(video/interview/mention)/`outlet`/`date`/`url`/`embedUrl`(可选)/`platform`(youtube/bilibili/cgtv/other)/`featured`(可选，首页视频卡片优先)/`cover`(可选，本地封面路径，缺省用平台色渐变占位；CGTN 封面可用 `api.cgtn.com` 回放 API + ffmpeg 截帧生成)/`summaryEn`/`summaryZh`(可选，Media 页横向卡片简介)/`detail`(可选)
-- `activities`：`titleEn`/`titleZh`/`titleAr`(可选)/`event`/`location`/`eventZh`/`locationZh`/`eventAr`/`locationAr`(可选)/`date`/`url`(可选，支持外部来源 URL 或以 `/` 开头的站内详情路径)/`cover`(可选，本地封面路径，首页轮播只展示有 `cover` 的活动)/`detail`(可选)
+- `activities`：`titleEn`/`titleZh`/`titleAr`(可选)/`event`/`location`/`eventZh`/`locationZh`/`eventAr`/`locationAr`(可选)/`date`/`url`(可选，支持外部来源 URL 或以 `/` 开头的站内详情路径)/`cover`(可选，本地封面路径，首页轮播只展示有 `cover` 的活动)/`photos`(可选，活动图集数组：src + 三语 alt/caption)/`detail`(可选)
 - `gallery`：`image`/`captionEn`/`captionZh`/`captionAr`/`date`(可选)——首页「More about Jodie」照片墙
 - `articleBodies`：`sourceCollection`(publications/media/activities)/`sourceId`/`locale`(en/zh/ar)/`sourceLang`/`title`/`sourceName`/`coverCredit`(可选)——站内全文的三语 Markdown 正文，按 `sourceId + locale` 与原条目关联；`title` 是该语言的标题，`sourceName` 用于文末“原载于”署名。
 
@@ -74,7 +74,7 @@ npx astro check    # 类型检查
 验收标准（来自规格第 8 节）：
 
 1. `npm run build` 成功，`astro check` 无类型错误
-2. 逐页人工检查：8 个基础页面 × 3 语言（24 路由）+ 54 篇文字详情 × 3 语（162 路由）+ 3 个 TRENDS 活动详情页 = 189 路由全部可达
+2. 逐页人工检查：8 个基础页面 × 3 语言（24 路由）+ 55 篇文字详情 × 3 语（165 路由）+ 3 个 TRENDS 活动详情页 = 192 路由全部可达
 3. 每页语言切换链接指向对应的另一语言同页
 4. 移动（375px）与桌面（1280px）宽度布局检查
 5. 构造一条缺字段的坏数据验证 content collection schema 能拦截（验证后删除）
@@ -97,7 +97,7 @@ npx astro check    # 类型检查
 - 视频嵌入差异化：中文页优先国内平台（B站/CGTN），英文页优先 YouTube。
 - 找不到真实链接的条目用占位符，交付时附《待补充素材清单》。
 - 肖像照与书封用户尚未提供，先用灰色占位块。
-- 站内全文：33 篇可公开抓取的来源放全文；21 篇摘要页（SCMP、FT、Berlingske、联合早报等 18 篇付费墙/反爬来源，加 CGTN Radio、CISS 纯 PDF 页 2 篇）只做摘要 + 原文链接，不整篇转载。有外链的必须保留 `url` 原文链接、`sourceName` 署名和 `coverCredit`（有图时）；原创稿无外链时加 `original: true`，以作者署名替代原文链接。三语译文为 AI 初稿，发布前需校对。
+- 站内全文：33 篇可公开抓取的来源放全文；21 篇摘要页；另有 1 篇活动现场图集（SCMP、FT、Berlingske、联合早报等 18 篇付费墙/反爬来源，加 CGTN Radio、CISS 纯 PDF 页 2 篇）只做摘要 + 原文链接，不整篇转载。有外链的必须保留 `url` 原文链接、`sourceName` 署名和 `coverCredit`（有图时）；原创稿无外链时加 `original: true`，以作者署名替代原文链接。三语译文为 AI 初稿，发布前需校对。
 - 联系邮箱 jodiewen.ox@gmail.com（2026-09-29 用户要求全站改用此邮箱，原 jodiewen@tsinghua.edu.cn 停用）为规格中明确要求公开的联系方式，可写入页面；除此之外不要虚构或公开任何个人私密信息。
 
 ## 8. 部署
