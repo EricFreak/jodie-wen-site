@@ -63,6 +63,6 @@ if (section === 'activities') {
     backLabel={backLabel}
   >
     <Content />
-    {activityPhotos && <EventGallery photos={activityPhotos} locale={locale} />}
+    {activityPhotos && <EventGallery slot="gallery" photos={activityPhotos} locale={locale} />}
   </ArticlePage>
 </BaseLayout>

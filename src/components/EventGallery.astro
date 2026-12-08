@@ -11,29 +11,54 @@ interface Props {
 const { photos, locale } = Astro.props;
 const heading = locale === 'zh' ? '现场图集' : locale === 'ar' ? 'صور من الفعالية' : 'Event gallery';
 const credit = locale === 'zh' ? '图片来源：FT中文网' : locale === 'ar' ? 'الصورة: FTChinese' : 'Image: FTChinese';
+const frames = locale === 'zh' ? `${photos.length} 张` : locale === 'ar' ? `${photos.length} صور` : `${photos.length} frames`;
+const count = String(photos.length).padStart(2, '0');
 const alt = (p: ActivityPhoto) =>
   locale === 'zh' ? p.altZh : locale === 'ar' ? p.altAr : p.altEn;
 const caption = (p: ActivityPhoto) =>
   locale === 'zh' ? p.captionZh : locale === 'ar' ? p.captionAr : p.captionEn;
-const firstSpansBoth = photos.length % 2 === 1;
+const wide = (i: number) => i === 0 || i === photos.length - 1;
 ---
-<section class="mt-14 border-t border-neutral-200 pt-8">
-  <h2 class="font-serif text-2xl font-semibold md:text-3xl">{heading}</h2>
-  <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-    {photos.map((p, i) => (
-      <figure class={i === 0 && firstSpansBoth ? 'sm:col-span-2' : ''}>
-        <img
-          src={p.src}
-          alt={alt(p)}
-          loading="lazy"
-          decoding="async"
-          class="aspect-[3/2] w-full rounded-lg object-cover"
-        />
-        {caption(p) && (
-          <figcaption class="mt-2 text-xs text-neutral-500"><bdi>{caption(p)}</bdi></figcaption>
-        )}
-      </figure>
-    ))}
+<section class="relative left-1/2 mt-16 w-screen -translate-x-1/2 bg-neutral-950 py-14 text-white md:py-20">
+  <div class="mx-auto w-full max-w-4xl px-6">
+    <div class="flex items-end justify-between gap-6 border-b border-white/15 pb-5">
+      <div>
+        <p class="text-[10px] font-medium uppercase tracking-[0.28em] text-teal-300">FT 2026 · Shanghai</p>
+        <h2 class="mt-3 font-serif text-3xl font-semibold text-white md:text-4xl">{heading}</h2>
+      </div>
+      <div class="hidden text-right sm:block">
+        <p class="font-serif text-4xl leading-none text-white/20">{count}</p>
+        <p class="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/45">{frames}</p>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-12">
+      {photos.map((p, i) => (
+        <figure class={wide(i) ? 'sm:col-span-12' : 'sm:col-span-6'}>
+          <div class={wide(i) ? 'aspect-[16/9] overflow-hidden bg-neutral-900' : 'aspect-[4/3] overflow-hidden bg-neutral-900'}>
+            <img
+              src={p.src}
+              alt={alt(p)}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-3 flex items-start gap-3 border-t border-white/15 pt-2.5">
+            <span class="mt-0.5 text-[10px] tabular-nums tracking-[0.2em] text-teal-300">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            {caption(p) && (
+              <span class="text-xs leading-relaxed text-white/75"><bdi>{caption(p)}</bdi></span>
+            )}
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+
+    <div class="mt-8 flex items-center justify-between border-t border-white/15 pt-4 text-[10px] uppercase tracking-[0.2em] text-white/45">
+      <span>{credit}</span>
+      <span aria-hidden="true">FT · 2026</span>
+    </div>
   </div>
-  <p class="mt-4 text-xs text-neutral-500">{credit}</p>
 </section>

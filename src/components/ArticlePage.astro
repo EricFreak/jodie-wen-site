@@ -74,6 +74,8 @@ const readArrow = locale === 'ar' ? '←' : '→';
     <slot />
   </div>
 
+  <slot name="gallery" />
+
   <footer class="mt-14 border-t border-neutral-200 pt-6">
     <p class="text-sm text-neutral-500">{sourceNoteText}</p>
     {sourceUrl && (
