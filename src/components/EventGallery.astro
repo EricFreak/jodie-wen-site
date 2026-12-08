@@ -15,12 +15,13 @@ const alt = (p: ActivityPhoto) =>
   locale === 'zh' ? p.altZh : locale === 'ar' ? p.altAr : p.altEn;
 const caption = (p: ActivityPhoto) =>
   locale === 'zh' ? p.captionZh : locale === 'ar' ? p.captionAr : p.captionEn;
+const firstSpansBoth = photos.length % 2 === 1;
 ---
 <section class="mt-14 border-t border-neutral-200 pt-8">
   <h2 class="font-serif text-2xl font-semibold md:text-3xl">{heading}</h2>
   <div class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
     {photos.map((p, i) => (
-      <figure class={i === 0 ? 'sm:col-span-2' : ''}>
+      <figure class={i === 0 && firstSpansBoth ? 'sm:col-span-2' : ''}>
         <img
           src={p.src}
           alt={alt(p)}
