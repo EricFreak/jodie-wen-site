@@ -20,6 +20,7 @@ const title = locale === 'zh' ? video.titleZh : locale === 'ar' ? (video.titleAr
   <figure class="mt-6">
     <video
       controls
+      controlsList="nodownload"
       preload="metadata"
       playsinline
       poster={video.poster}
