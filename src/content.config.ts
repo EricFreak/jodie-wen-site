@@ -61,6 +61,13 @@ const activities = defineCollection({
       captionZh: z.string().optional(),
       captionAr: z.string().optional(),
     })).optional(),
+    video: z.object({
+      src: z.string(),
+      poster: z.string().optional(),
+      titleEn: z.string(),
+      titleZh: z.string(),
+      titleAr: z.string().optional(),
+    }).optional(),
     detail: z.boolean().optional(),
   }),
 });

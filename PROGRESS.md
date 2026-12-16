@@ -1,9 +1,10 @@
 # 项目进度存档 — Jodie Wen 个人宣传网站
 
-> 最后更新：2026-10-30。本文档用于跨工具交接，继续工作时请先读它。
+> 最后更新：2026-12-16。本文档用于跨工具交接，继续工作时请先读它。
 
 ## 当前状态
 
+- 2026-12-16：FT 论坛活动详情页新增现场视频（`文晶_v3.mp4` → `public/videos/2026-ft-chinese-annual-forum.mp4`，1080p H.264、5 分 31 秒、约 74 MB，站内自托管；封面帧取自视频第 60 秒；三语标题；`activities` 新增可选 `video` 字段，新组件 `EventVideo`）。源文件 731 MB HEVC 未入库。路由总数不变（192）。
 - 2026-12-07：新增 FT 中文网 2026 年度中国高峰论坛活动记录页，含 5 张现场图集、三语说明和 CEIBS 上海信息；活动详情新增 `photos` 图集能力。累计 55 篇、165 个详情页、192 路由。
 - 2026-11-23：新增 SCMP 报道《Can China help ‘neither war nor peace’ deadlock in Iran before Xi-Trump summit?》三语摘要页；原文付费墙，站内只做关键摘要 + 原文链接，封面为本站生成。累计 54 篇、162 个详情页、189 路由。
 - 2026-11-23：新增 CNBC 报道《How China is using summits to expand its global influence》三语详情页；英文全文来自 CNBC，中文/阿语为 AI 翻译，封面来自 CNBC/Reuters。累计 53 篇、159 个详情页、186 路由。

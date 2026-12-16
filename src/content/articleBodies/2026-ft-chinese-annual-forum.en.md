@@ -12,4 +12,4 @@ On November 26, 2026, the 19th FT 2026 China Annual Forum was held at the China 
 
 In the “Global Outlook 2027” dialogue, Jodie Wen spoke with Liu Bo, editor-in-chief of FTChinese, about the global political and economic outlook for 2027 and related issues.
 
-Below are photographs from the event.
+Below are video and photographs from the event.

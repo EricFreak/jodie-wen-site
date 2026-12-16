@@ -11,6 +11,12 @@ locationAr: "كلية CEIBS، شنغهاي، الصين"
 date: 2026-11-26
 cover: "/images/activities/ft-2026-forum/cover.jpg"
 detail: true
+video:
+  src: "/videos/2026-ft-chinese-annual-forum.mp4"
+  poster: "/images/activities/ft-2026-forum/video-poster.jpg"
+  titleEn: "Jodie Wen in dialogue with FTChinese editor-in-chief Liu Bo: Global Outlook 2027"
+  titleZh: "文晶与FT中文网总编辑刘波对谈：2027年全球展望"
+  titleAr: "جودي ون في حوار مع رئيس تحرير «إف تي الصينية» ليو بو: التوقعات العالمية 2027"
 photos:
   - src: "/images/activities/ft-2026-forum/venue.jpg"
     altEn: "Venue of the 19th FT 2026 China Annual Forum"

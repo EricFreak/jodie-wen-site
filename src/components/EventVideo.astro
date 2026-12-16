@@ -1,0 +1,34 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Locale } from '../i18n/ui';
+
+type ActivityVideo = NonNullable<CollectionEntry<'activities'>['data']['video']>;
+
+interface Props {
+  video: ActivityVideo;
+  locale: Locale;
+  sourceName: string;
+}
+const { video, locale, sourceName } = Astro.props;
+const heading = locale === 'zh' ? '现场视频' : locale === 'ar' ? 'فيديو من الفعالية' : 'Event video';
+const credit =
+  locale === 'zh' ? `视频来源：${sourceName}` : locale === 'ar' ? `الفيديو: ${sourceName}` : `Video: ${sourceName}`;
+const title = locale === 'zh' ? video.titleZh : locale === 'ar' ? (video.titleAr ?? video.titleEn) : video.titleEn;
+---
+<section class="mt-14 border-t border-neutral-200 pt-8">
+  <h2 class="font-serif text-2xl font-semibold md:text-3xl">{heading}</h2>
+  <figure class="mt-6">
+    <video
+      controls
+      preload="metadata"
+      playsinline
+      poster={video.poster}
+      class="aspect-video w-full rounded-lg bg-black"
+      lang="zh"
+    >
+      <source src={video.src} type="video/mp4" />
+    </video>
+    <figcaption class="mt-2 text-sm text-neutral-600"><bdi>{title}</bdi></figcaption>
+  </figure>
+  <p class="mt-4 text-xs text-neutral-500"><bdi>{credit}</bdi></p>
+</section>

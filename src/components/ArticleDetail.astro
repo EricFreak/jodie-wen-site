@@ -3,6 +3,7 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from './BaseLayout.astro';
 import ArticlePage from './ArticlePage.astro';
 import EventGallery from './EventGallery.astro';
+import EventVideo from './EventVideo.astro';
 import { ui, type Locale } from '../i18n/ui';
 import { formatDate, localizePath } from '../i18n/utils';
 import type { ArticleEntry, ArticleSection } from '../lib/articles';
@@ -21,6 +22,7 @@ const dateLabel = formatDate(entry.data.date, locale);
 const cover = entry.data.cover;
 const isOriginal = section === 'publications' && Boolean((entry as CollectionEntry<'publications'>).data.original);
 const activityPhotos = section === 'activities' ? (entry as CollectionEntry<'activities'>).data.photos : undefined;
+const activityVideo = section === 'activities' ? (entry as CollectionEntry<'activities'>).data.video : undefined;
 const rawUrl = entry.data.url;
 const sourceUrl = !isOriginal && rawUrl && !rawUrl.startsWith('/') ? rawUrl : undefined;
 const isEventRecord = section === 'activities' && !sourceUrl;
@@ -63,6 +65,7 @@ if (section === 'activities') {
     backLabel={backLabel}
   >
     <Content />
+    {activityVideo && <EventVideo slot="video" video={activityVideo} locale={locale} sourceName={body.data.sourceName} />}
     {activityPhotos && <EventGallery slot="gallery" photos={activityPhotos} locale={locale} />}
   </ArticlePage>
 </BaseLayout>
