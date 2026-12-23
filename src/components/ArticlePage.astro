@@ -1,6 +1,7 @@
 ---
 import { ui, type Locale } from '../i18n/ui';
 import { fillTemplate } from '../i18n/utils';
+import VideoPlayer from './VideoPlayer.astro';
 
 interface Props {
   locale: Locale;
@@ -16,6 +17,7 @@ interface Props {
   sourceLang: 'en' | 'zh' | 'ar';
   backHref: string;
   backLabel: string;
+  video?: { src: string; poster?: string; lang: string };
 }
 const {
   locale,
@@ -31,6 +33,7 @@ const {
   sourceLang,
   backHref,
   backLabel,
+  video,
 } = Astro.props;
 const t = ui[locale];
 const langNames: Record<'en' | 'zh' | 'ar', string> = {
@@ -61,12 +64,16 @@ const readArrow = locale === 'ar' ? '←' : '→';
     {titleLines?.length ? titleLines.map((line) => <span class="block">{line}</span>) : title}
   </h1>
 
-  {cover && (
+  {video ? (
+    <div class="mt-10">
+      <VideoPlayer src={video.src} poster={video.poster} label={title} lang={video.lang} />
+    </div>
+  ) : cover ? (
     <figure class="mt-10">
       <img src={cover} alt={title} class="aspect-video w-full rounded-lg object-cover" />
       {coverCredit && <figcaption class="mt-2 text-xs text-neutral-500">{coverCredit}</figcaption>}
     </figure>
-  )}
+  ) : null}
 
   {translationNote && <p class="mt-6 text-xs text-neutral-500">{translationNote}</p>}
 

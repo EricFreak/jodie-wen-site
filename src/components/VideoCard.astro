@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import type { Locale } from '../i18n/ui';
+import { localizePath } from '../i18n/utils';
 
 interface Props {
   entry: CollectionEntry<'media'>;
@@ -14,6 +15,8 @@ const { entry, locale, horizontal = false, summary } = Astro.props;
 const d = entry.data;
 const title = locale === 'zh' ? d.titleZh : locale === 'ar' ? (d.titleAr ?? d.titleEn) : d.titleEn;
 const fmt = (dt: Date) => dt.toISOString().slice(0, 10);
+const href = d.detail ? localizePath(`/media/${entry.id}/`, locale) : d.url;
+const external = !d.detail;
 // 无封面时按平台用品牌色渐变占位（类名需完整出现以便 Tailwind 扫描）
 const gradients: Record<string, string> = {
   cgtv: 'from-[#1c2b3a] to-[#3a5a78]',
@@ -24,7 +27,7 @@ const gradients: Record<string, string> = {
 const gradient = gradients[d.platform] ?? gradients.other;
 ---
 {horizontal ? (
-  <a href={d.url} target="_blank" rel="noopener" class="group flex gap-4 rounded-lg border border-neutral-200 bg-white p-3 transition-shadow hover:shadow-md">
+  <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class="group flex gap-4 rounded-lg border border-neutral-200 bg-white p-3 transition-shadow hover:shadow-md">
     <div class="relative aspect-video w-36 shrink-0 self-center overflow-hidden rounded-md sm:w-56">
       {d.cover ? (
         <img src={d.cover} alt="" loading="lazy" class="h-full w-full object-cover" />
@@ -46,7 +49,7 @@ const gradient = gradients[d.platform] ?? gradients.other;
     </div>
   </a>
 ) : (
-  <a href={d.url} target="_blank" rel="noopener" class="group block overflow-hidden rounded-lg border border-neutral-200 bg-white transition-shadow hover:shadow-md">
+  <a href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined} class="group block overflow-hidden rounded-lg border border-neutral-200 bg-white transition-shadow hover:shadow-md">
     <div class="relative aspect-video overflow-hidden">
       {d.cover ? (
         <img src={d.cover} alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />

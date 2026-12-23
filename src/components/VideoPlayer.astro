@@ -1,0 +1,21 @@
+---
+interface Props {
+  src: string;
+  poster?: string;
+  label?: string;
+  lang: string;
+}
+const { src, poster, label, lang } = Astro.props;
+---
+<video
+  controls
+  controlslist="nodownload"
+  preload="metadata"
+  playsinline
+  poster={poster}
+  class="aspect-video w-full rounded-lg bg-black"
+  lang={lang}
+  aria-label={label}
+>
+  <source src={src} type="video/mp4" />
+</video>

@@ -33,6 +33,10 @@ const media = defineCollection({
     cover: z.string().optional(),
     summaryEn: z.string().optional(),
     summaryZh: z.string().optional(),
+    video: z.object({
+      src: z.string(),
+      poster: z.string().optional(),
+    }).optional(),
     detail: z.boolean().optional(),
   }),
 });

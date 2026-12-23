@@ -1,9 +1,10 @@
 # 项目进度存档 — Jodie Wen 个人宣传网站
 
-> 最后更新：2026-12-16。本文档用于跨工具交接，继续工作时请先读它。
+> 最后更新：2026-12-23。本文档用于跨工具交接，继续工作时请先读它。
 
 ## 当前状态
 
+- 2026-12-23：新增 CGTN G20 迈阿密峰会访谈视频（2026-12-17，9 分 30 秒、960×544，用户提供本地文件）至 Media 页；站内自托管 `public/videos/2026-12-17-cgtn-g20-miami-interview.mp4`（约 76 MB，H.264/AAC，faststart）。`media` 新增可选 `video` 字段，新增 `VideoPlayer`，媒体视频详情页在标题下直接播放；`VideoCard` 对 `detail` 条目改站内链接，首页最新视频区自动显示。三语标题与摘要（阿语为 AI 翻译待校对），原文链接暂用 CCTV+ 2026-12-17 报道。媒体集合 34、articleBodies 168，累计 56 个站内详情页（55 文字 + 1 视频）、195 路由。
 - 2026-12-16：FT 论坛活动详情页新增现场视频（`文晶_v3.mp4` → `public/videos/2026-ft-chinese-annual-forum.mp4`，1080p H.264、5 分 31 秒、约 74 MB，站内自托管；封面帧取自视频第 5 秒片头标题帧；三语标题；`activities` 新增可选 `video` 字段，新组件 `EventVideo`）。源文件 731 MB HEVC 未入库。路由总数不变（192）。
 - 2026-12-07：新增 FT 中文网 2026 年度中国高峰论坛活动记录页，含 5 张现场图集、三语说明和 CEIBS 上海信息；活动详情新增 `photos` 图集能力。累计 55 篇、165 个详情页、192 路由。
 - 2026-11-23：新增 SCMP 报道《Can China help ‘neither war nor peace’ deadlock in Iran before Xi-Trump summit?》三语摘要页；原文付费墙，站内只做关键摘要 + 原文链接，封面为本站生成。累计 54 篇、162 个详情页、189 路由。
@@ -14,7 +15,7 @@
 - 2026-10-30：**第三方文字内容站内全文试点**上线分支（3 篇 × 3 语）：CISS《麦加协议》、中美聚焦《美伊谈判历史根源》、CISS 微信公众号《2026 阿布扎比希利论坛》。原条目加 `detail: true`，正文存 `src/content/articleBodies/<sourceId>.<locale>.md`；新增 `ArticlePage`/`ArticleDetail` 组件与 `/publications/[slug]`、`/media/[slug]`、`/activities/[slug]` 三语动态路由；列表自动改内链，文末保留原文链接与来源署名；阿语标题/活动名同步补 `titleAr`/`eventAr`/`locationAr`，并修了阿语列表日期与英文标题的 bidi 排序问题。所有译文为 AI 初稿，待校对。
 - 2026-10-30：修正 TRENDS 详情页英文职务为 Director of International Communication（与中/阿文及现场屏幕一致），已推送 main（`e9bae4d`）。
 
-**网站已上线**：`https://www.jodiewen.com`（Vercel，8 个基础页面 × 3 语言 + 165 个文字详情页 + 3 个 TRENDS 活动详情页 = 192 路由，图片资源正常）。
+**网站已上线**：`https://www.jodiewen.com`（Vercel，8 个基础页面 × 3 语言 + 168 个站内详情页（含 1 条视频详情）+ 3 个 TRENDS 活动详情页 = 195 路由，图片资源正常）。
 
 - 2026-08-06（四轮）：个人品牌 logo 上线（Lovart 出图，已程序化去除假透明棋盘格底、只裁边距）：导航栏品牌位换为完整横版 logo（JW + Dr. Jodie Wen + Author & Commentator + 文晶印章，h-14），favicon/apple-touch-icon 用 JW 单标（`public/images/brand/`，favicon 404 遗留项解决）
 - 2026-08-06（三轮）：Media 页视频卡缩略图改垂直居中；29 条 media 外链全部经真实浏览器复验可达（SCMP 反爬 curl 但浏览器 200，无死链移除；SCMP 3/24 条目标题按官网现标题修正）；社媒挂载 LinkedIn / X（@JingWenOxford）/ 微博（uid 1969913095，昵称「文晶Talk」）三个已核实账号，页脚图标同步加微博

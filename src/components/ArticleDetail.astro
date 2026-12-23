@@ -23,6 +23,10 @@ const cover = entry.data.cover;
 const isOriginal = section === 'publications' && Boolean((entry as CollectionEntry<'publications'>).data.original);
 const activityPhotos = section === 'activities' ? (entry as CollectionEntry<'activities'>).data.photos : undefined;
 const activityVideo = section === 'activities' ? (entry as CollectionEntry<'activities'>).data.video : undefined;
+const mediaVideo = section === 'media' ? (entry as CollectionEntry<'media'>).data.video : undefined;
+const pageVideo = mediaVideo
+  ? { src: mediaVideo.src, poster: mediaVideo.poster, lang: body.data.sourceLang }
+  : undefined;
 const rawUrl = entry.data.url;
 const sourceUrl = !isOriginal && rawUrl && !rawUrl.startsWith('/') ? rawUrl : undefined;
 const isEventRecord = section === 'activities' && !sourceUrl;
@@ -63,6 +67,7 @@ if (section === 'activities') {
     sourceLang={body.data.sourceLang}
     backHref={localizePath(sectionPath, locale)}
     backLabel={backLabel}
+    video={pageVideo}
   >
     <Content />
     {activityVideo && <EventVideo slot="video" video={activityVideo} locale={locale} sourceName={body.data.sourceName} />}
